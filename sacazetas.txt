@@ -1,0 +1,28 @@
+a1=65.26; %largo en x
+b1=30.58; %ancho en y
+c1=16; %alto en z
+Resx1=ceil(a1/0.5); %resoluciones
+Resy1=ceil(b1/0.5);
+Resz1=ceil(c1/0.5);
+numhabitaciones=1;
+
+for xfija=1:Resx1
+c=1;
+for b=1:numhabitaciones
+for a=1:Resz1
+    
+    load(sprintf('C:/Users/ASUS/Desktop/Papers/Baluarte_HoloLens/PAPER/Simulaciones/Resultados/TXenSalaSonido/SinPersonas/Resultados24/GuardoParametros/Habitacion1/PotenciadBRX%d',a));
+      
+    %load(sprintf('Habitacion%d/PotenciadBRX%d.mat',numhabitaciones,a));
+    Plano=PotenciadBRX{1,1};
+    potencia1(c,:)=Plano(xfija,:);
+    %potencia3(:,c)=PotenciadBRX{1,1}(:,37);
+c=c+1;
+
+end
+end
+save(sprintf('C:/Users/ASUS/Desktop/Papers/Baluarte_HoloLens/PAPER/Simulaciones/Resultados/TXenSalaSonido/SinPersonas/Resultados24/GuardoParametros/Habitacion1/PotenciadBRZ%d.mat',xfija),'potencia1');
+end
+%save('PotenciadBRY13.mat','potencia1');
+%save('PotenciadBRY25.mat','potencia2');
+%save('PotenciadBRY37.mat','potencia3');
